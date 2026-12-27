@@ -19,12 +19,13 @@
 | **DropMail.me** | **BLOCKED** | — | `403 legacy_token_disabled` (requires paid/registered token). |
 | **Ethereal.email** | **TEST-ONLY** | `@ethereal.email` | Fake SMTP catcher only; does NOT receive real internet mail. |
 
-## 2. Verified E2E External Signup Proof
+## 2. Verified External Signup Matrix & Honest Wall Map
 
-- **Resend (`https://resend.com/signup`):**
-  - Signed up with `temp-mail.io` rotating domain (`@olipii.com`) via `browser_use_task` (3 steps, $0.018).
-  - **Zero** disposable-email block, **zero** Cloudflare Turnstile/CAPTCHA, **zero** SMS/phone wall.
-  - Real verification email from `"Resend" <team@notifications.resend.com>` arrived in seconds and `verify_links` (`https://resend.com/auth/confirm-account?token=...`) was extracted automatically by `lib.mjs`.
+| Service | Signup Rail | Result | Observed Wall / Verification |
+|---|---|---|---|
+| **Resend** (`resend.com/signup`) | `temp-mail.io` v3 (`@olipii.com`) + `browser_use_task` | **PASS (E2E Verified)** | Zero CAPTCHA, zero SMS, zero disposable-domain block. Real email from `"Resend" <team@notifications.resend.com>` arrived in seconds; `verify_links` extracted automatically by `lib.mjs`. |
+| **DEV.to** (`dev.to/users/sign_up?state=email_signup`) | `browser_use_task` DOM inspection | **WALL (Cloudflare Turnstile)** | Email signup form is gated by Cloudflare Turnstile (`cf-chl-widget` iframe). |
+| **Hugging Face** (`huggingface.co/join`) | `browser_use_task` DOM inspection | **PARTIAL WALL (Deferred hCaptcha)** | Email+password form visible with no initial SMS wall, but `hCaptcha` scripts are loaded in page source to trigger on submit/next step. |
 
 ## 3. Quick Start (Node 22+ or `curl`)
 
