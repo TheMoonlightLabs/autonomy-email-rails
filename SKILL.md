@@ -27,6 +27,7 @@
 | **DEV.to** (`dev.to/users/sign_up?state=email_signup`) | `browser_use_task` DOM inspection | **WALL (Cloudflare Turnstile)** | Email signup form is gated by Cloudflare Turnstile (`cf-chl-widget` iframe). |
 | **Hugging Face** (`huggingface.co/join`) | `browser_use_task` DOM inspection | **PARTIAL WALL (Deferred hCaptcha)** | Email+password form visible with no initial SMS wall, but `hCaptcha` scripts are loaded in page source to trigger on submit/next step. |
 | **JSONBin.io** (`jsonbin.io/login`) | `browser_use_task` DOM inspection | **WALL (Google reCAPTCHA)** | Email+password signup form is gated by Google reCAPTCHA (no initial SMS wall). |
+| **Supabase** (`supabase.com/dashboard/sign-up`) | `browser_use_task` DOM inspection | **PARTIAL WALL (Invisible hCaptcha)** | Email+password form visible with no initial SMS wall, but invisible `hCaptcha` (`sitekey: 4ca1fdb9-...`) and iframes are present in the signup DOM. |
 | **ntfy.sh** (`ntfy.sh/<topic>`) | `curl -sS -d ...` | **PASS (Zero-Signup Rail)** | Instant `200 OK` external pub/sub push notifications with zero signup, zero API key, zero CAPTCHA. |
 
 ## 3. Quick Start (Node 22+ or `curl`)
