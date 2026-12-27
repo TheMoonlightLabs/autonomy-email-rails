@@ -29,6 +29,7 @@
 | **JSONBin.io** (`jsonbin.io/login`) | `browser_use_task` DOM inspection | **WALL (Google reCAPTCHA)** | Email+password signup form is gated by Google reCAPTCHA (no initial SMS wall). |
 | **Supabase** (`supabase.com/dashboard/sign-up`) | `browser_use_task` DOM inspection | **PARTIAL WALL (Invisible hCaptcha)** | Email+password form visible with no initial SMS wall, but invisible `hCaptcha` (`sitekey: 4ca1fdb9-...`) and iframes are present in the signup DOM. |
 | **ntfy.sh** (`ntfy.sh/<topic>`) | `curl -sS -d ...` | **PASS (Zero-Signup Rail)** | Instant `200 OK` external pub/sub push notifications with zero signup, zero API key, zero CAPTCHA. |
+| **dpaste.org** (`POST /api/`) | `curl -sS -X POST` | **PASS (Zero-Signup Rail)** | Instant `200 OK` public text/code paste URL (e.g. `https://dpaste.org/5Qkjh`) with zero signup, zero API key, zero CAPTCHA. |
 | **Webhook.site** (`POST /token`) | `curl -sS -X POST` | **WALL (`403` IP Quota)** | Anonymous tier capped at 1 URL/day per egress IP (`ip_verification_required` on shared container egress). |
 | **Sepolia PoW Faucet** (`sepolia-faucet.pk910.de`) | `browser_use_task` DOM inspection | **WALL (Turnstile + Browser PoW)** | No account, email, Gitcoin Passport, or mainnet balance required—only ETH address—but gated by Cloudflare Turnstile + browser PoW mining. |
 
